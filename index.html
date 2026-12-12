@@ -66,21 +66,12 @@
     *::after { box-sizing: border-box; }
 
     html {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
       background: var(--bg);
       -webkit-text-size-adjust: 100%;
     }
 
     body {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      height: 100dvh;
       margin: 0;
-      overflow: hidden;
-      overscroll-behavior: none;
       background: var(--bg);
       color: var(--fg);
       font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -101,18 +92,23 @@
     }
 
     /* ——— pond layers ——— */
+    .pond-home {
+      position: relative;
+      isolation: isolate;
+    }
+
     #pond {
-      position: fixed;
+      position: absolute;
       inset: 0;
       z-index: 0;
       display: block;
       width: 100%;
       height: 100%;
-      touch-action: manipulation;
+      touch-action: pan-y pinch-zoom;
     }
 
     .pond-shade {
-      position: fixed;
+      position: absolute;
       inset: 0;
       z-index: 2;
       pointer-events: none;
@@ -123,10 +119,10 @@
       transition: background 360ms ease;
     }
 
-    body::after {
+    .pond-home::after {
       content: "";
-      position: fixed;
-      inset: -20%;
+      position: absolute;
+      inset: 0;
       z-index: 3;
       pointer-events: none;
       opacity: var(--grain-opacity);
@@ -138,7 +134,7 @@
 
     /* ——— navigation ——— */
     .nav-wrap {
-      position: fixed;
+      position: absolute;
       top: 0;
       left: 0;
       right: 0;
@@ -175,6 +171,8 @@
       transition: opacity 180ms ease;
     }
 
+    .nav a[href="#projects"] { opacity: 0.72; }
+
     .nav a:hover,
     .nav a:focus-visible,
     .nav button:hover,
@@ -207,7 +205,7 @@
 
     /* ——— pond stats ——— */
     .stats {
-      position: fixed;
+      position: absolute;
       top: clamp(1.15rem, 2.8vh, 2rem);
       right: clamp(1.1rem, 4vw, 4rem);
       z-index: 30;
@@ -250,7 +248,7 @@
     }
 
     .feed-hint {
-      position: fixed;
+      position: absolute;
       right: clamp(1.1rem, 4vw, 4rem);
       bottom: clamp(1rem, 2.6vh, 1.8rem);
       z-index: 25;
@@ -273,12 +271,12 @@
     }
 
     /* ——— prose ——— */
-    main {
+    .pond-intro {
       position: relative;
       z-index: 20;
       width: 100%;
-      height: 100vh;
-      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -535,12 +533,104 @@
       border: 0;
     }
 
+    .projects {
+      --muted: color-mix(in srgb, var(--fg) 70%, transparent);
+      padding: clamp(3rem, 8vw, 7rem) var(--pad-x);
+      border-top: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 96%, var(--fg));
+      transition: var(--transition);
+    }
+
+    .projects-inner {
+      max-width: 65rem;
+      margin-inline: auto;
+    }
+
+    .projects h2 {
+      margin: 0 0 clamp(1.1rem, 3vw, 2rem);
+      font-size: clamp(1.2rem, 2.6vw, 1.8rem);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+    }
+
+    .internship-projects {
+      margin-top: clamp(2rem, 6vw, 4rem);
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: center;
+      gap: clamp(1rem, 4vw, 3.5rem);
+      padding-block: clamp(1.25rem, 3vw, 2.1rem);
+      border-top: 1px solid var(--line);
+    }
+
+    .project figure { margin: 0; }
+
+    .project img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--card-border);
+      border-radius: 0.4rem;
+      background: #141412;
+    }
+
+    .project figcaption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 0.65rem;
+      margin-top: 0.5rem;
+    }
+
+    .project figcaption,
+    .project-type,
+    .project-credit {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .project h3 {
+      margin: 0.25rem 0 0.55rem;
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+    }
+
+    .project p { margin: 0; }
+    .project-description { max-width: 54ch; color: var(--muted); line-height: 1.6; }
+    .project p.project-credit { margin-top: 0.55rem; }
+
+    .project a,
+    .project button {
+      color: var(--fg);
+      text-decoration-color: var(--underline);
+      text-underline-offset: 0.22em;
+    }
+
+    .project a:hover,
+    .project button:hover { text-decoration-color: currentColor; }
+
+    .project button {
+      padding: 0.25rem 0;
+      border: 0;
+      background: transparent;
+      font: inherit;
+      text-decoration-line: underline;
+      cursor: pointer;
+    }
+
     @media (max-width: 760px) {
       :root {
         --pad-x: 1.35rem;
         --pad-b: 1.9rem;
       }
-      main {
+      .pond-intro {
         padding-top: 5rem;
         padding-right: 1.35rem;
       }
@@ -560,14 +650,25 @@
     @media (max-height: 720px) {
       .quote { margin-bottom: 1.15rem; }
       .social { margin-top: 1rem; }
-      main { padding-top: 4.6rem; }
+      .pond-intro { padding-top: 4.6rem; }
     }
 
     @media (max-height: 570px) {
       .quote { display: none; }
       .bio p { margin-bottom: 0.24rem; }
       .social { margin-top: 0.8rem; }
-      main { padding-top: 3.7rem; }
+      .pond-intro { padding-top: 3.7rem; }
+    }
+
+    @media (max-width: 570px) {
+      .project {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .stats { top: 3.1rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -584,119 +685,259 @@
   </style>
 </head>
 <body>
-  <canvas id="pond" aria-hidden="true"></canvas>
-  <div class="pond-shade" aria-hidden="true"></div>
-
-  <div class="nav-wrap">
-    <nav class="nav" data-koi-avoid aria-label="primary">
-      <a href="/" aria-current="page">pond</a>
-      <span class="sep" aria-hidden="true">/</span>
-      <a href="/blog/">blog</a>
-      <span class="sep" aria-hidden="true">/</span>
-      <button type="button" class="theme-btn" id="themeToggle" aria-label="switch to light theme" title="switch theme">
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.4v2.2M12 19.4v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.7A8.7 8.7 0 0 1 9.3 3.8 7.3 7.3 0 1 0 20.2 14.7z"/></svg>
-      </button>
-    </nav>
-  </div>
-
-  <div class="stats" data-koi-avoid aria-hidden="true">
-    <span class="stat"><span class="num" id="fishCount">00</span><span class="label">koi</span></span>
-    <span class="stat"><span class="num" id="pelletCount">00</span><span class="label">bait</span></span>
-  </div>
-
-  <p class="feed-hint" id="feedHint" data-koi-avoid aria-hidden="true"><span class="hint-mark">+</span>click the pond to feed</p>
-
   <main>
-    <div class="prose" data-koi-avoid>
-      <blockquote class="quote">
-        <span>in a maze of noise,</span>
-        <span>keep a quiet heading<span class="caret" aria-hidden="true"></span></span>
-      </blockquote>
+    <section class="pond-home" aria-labelledby="intro-title">
+      <canvas id="pond" aria-hidden="true"></canvas>
+      <div class="pond-shade" aria-hidden="true"></div>
 
-      <div class="identity">
-        <h1><span lang="zh-Hans">你好</span>, I'm Zhiang.</h1>
-
-        <div class="bio" id="bio">
-          <p>
-            Network Engineering undergrad @
-            <span class="cite" role="button" tabindex="0" aria-expanded="false" aria-describedby="cite-ustl">USTL<span class="cite-card" id="cite-ustl" role="tooltip">
-              <span class="card-head">
-                <span class="card-mark" aria-hidden="true">US</span>
-                <span class="card-co">USTL</span>
-                <span class="card-when">Liaoning</span>
-              </span>
-              <span class="card-body">
-                <span class="card-role">B.Eng. Network Engineering</span>
-                <span class="card-detail">University of Science and Technology Liaoning</span>
-              </span>
-              <span class="card-foot"><span>education</span><span>expected 2027</span></span>
-            </span></span>,
-            focused on autonomous navigation for mobile robots.
-          </p>
-
-          <p>
-            I interned at
-            <span class="cite" role="button" tabindex="0" aria-expanded="false" aria-describedby="cite-glodon">Glodon<span class="cite-card" id="cite-glodon" role="tooltip">
-              <span class="card-head">
-                <span class="card-mark" aria-hidden="true">GL</span>
-                <span class="card-co">Glodon</span>
-                <span class="card-when">Beijing</span>
-              </span>
-              <span class="card-body">
-                <span class="card-role">Algorithm Engineer Intern</span>
-                <span class="card-detail">Robot-Dog Incubation — quadruped motion planning</span>
-              </span>
-              <span class="card-foot"><span>internship</span><span>robotics</span></span>
-            </span></span>
-            and captained USTL’s COD team in the 2026
-            <span class="cite" role="button" tabindex="0" aria-expanded="false" aria-describedby="cite-robomaster">RoboMaster<span class="cite-card" id="cite-robomaster" role="tooltip">
-              <span class="card-head">
-                <span class="card-mark" aria-hidden="true">RM</span>
-                <span class="card-co">RoboMaster</span>
-                <span class="card-when">2026 season</span>
-              </span>
-              <span class="card-body">
-                <span class="card-role">USTL COD Team Captain</span>
-                <span class="card-detail">3rd Liaoning league · 2nd sentry super tournament</span>
-              </span>
-              <span class="card-foot"><span>awards</span><span>team</span></span>
-            </span></span>
-            season.
-          </p>
-
-          <p>
-            Currently building @
-            <span class="cite" role="button" tabindex="0" aria-expanded="false" aria-describedby="cite-cod">COD-RoboStudio<span class="cite-card" id="cite-cod" role="tooltip">
-              <span class="card-head">
-                <span class="card-mark" aria-hidden="true">CO</span>
-                <span class="card-co">COD-RoboStudio</span>
-                <span class="card-when">ongoing</span>
-              </span>
-              <span class="card-body">
-                <span class="card-role">Sentry navigation &amp; decision</span>
-                <span class="card-detail">COD_NAV · LiDAR-inertial SLAM, traversability, motion planning on ROS 2</span>
-              </span>
-              <span class="card-foot"><span>current</span><span>RoboMaster</span></span>
-            </span></span>
-            — LiDAR-inertial SLAM, traversability, and motion planning on ROS&nbsp;2.
-          </p>
-        </div>
-
-        <nav class="social" aria-label="links">
-          <a href="https://github.com/qza36" rel="noopener" target="_blank">github</a>
+      <div class="nav-wrap">
+        <nav class="nav" data-koi-avoid aria-label="primary">
+          <a href="/" aria-current="page">pond</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="#projects">projects</a>
           <span class="sep" aria-hidden="true">/</span>
           <a href="/blog/">blog</a>
           <span class="sep" aria-hidden="true">/</span>
-          <a href="/cv.pdf">cv</a>
-          <span class="sep" aria-hidden="true">/</span>
-          <a href="mailto:qza36@outlook.com">email</a>
+          <button type="button" class="theme-btn" id="themeToggle" aria-label="switch to light theme" title="switch theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.4v2.2M12 19.4v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.7A8.7 8.7 0 0 1 9.3 3.8 7.3 7.3 0 1 0 20.2 14.7z"/></svg>
+          </button>
         </nav>
       </div>
-    </div>
-  </main>
 
-  <p class="sr-only">An interactive koi pond. Click or tap open water to drop bait; the koi will swim over to eat. Hover or focus an underlined role to see more details.</p>
+      <div class="stats" data-koi-avoid aria-hidden="true">
+        <span class="stat"><span class="num" id="fishCount">00</span><span class="label">koi</span></span>
+        <span class="stat"><span class="num" id="pelletCount">00</span><span class="label">bait</span></span>
+      </div>
+
+      <p class="feed-hint" id="feedHint" data-koi-avoid aria-hidden="true"><span class="hint-mark">+</span>click the pond to feed</p>
+
+      <div class="pond-intro">
+        <div class="prose" data-koi-avoid>
+          <blockquote class="quote">
+            <span>in a maze of noise,</span>
+            <span>keep a quiet heading<span class="caret" aria-hidden="true"></span></span>
+          </blockquote>
+
+          <div class="identity">
+            <h1 id="intro-title"><span lang="zh-Hans">你好</span>, I'm Zhiang.</h1>
+
+            <div class="bio" id="bio">
+              <p>
+                Network Engineering undergrad @
+                <span class="cite" role="button" tabindex="0" aria-expanded="false" aria-describedby="cite-ustl">USTL<span class="cite-card" id="cite-ustl" role="tooltip">
+                  <span class="card-head">
+                    <span class="card-mark" aria-hidden="true">US</span>
+                    <span class="card-co">USTL</span>
+                    <span class="card-when">Liaoning</span>
+                  </span>
+                  <span class="card-body">
+                    <span class="card-role">B.Eng. Network Engineering</span>
+                    <span class="card-detail">University of Science and Technology Liaoning</span>
+                  </span>
+                  <span class="card-foot"><span>education</span><span>expected 2027</span></span>
+                </span></span>,
+                focused on autonomous navigation for mobile robots.
+              </p>
+
+              <p>
+                I interned at
+                <span class="cite" role="button" tabindex="0" aria-expanded="false" aria-describedby="cite-glodon">Glodon<span class="cite-card" id="cite-glodon" role="tooltip">
+                  <span class="card-head">
+                    <span class="card-mark" aria-hidden="true">GL</span>
+                    <span class="card-co">Glodon</span>
+                    <span class="card-when">Beijing</span>
+                  </span>
+                  <span class="card-body">
+                    <span class="card-role">Algorithm Engineer Intern</span>
+                    <span class="card-detail">Robot-Dog Incubation — quadruped motion planning</span>
+                  </span>
+                  <span class="card-foot"><span>internship</span><span>robotics</span></span>
+                </span></span>
+                and captained USTL’s COD team in the 2026
+                <span class="cite" role="button" tabindex="0" aria-expanded="false" aria-describedby="cite-robomaster">RoboMaster<span class="cite-card" id="cite-robomaster" role="tooltip">
+                  <span class="card-head">
+                    <span class="card-mark" aria-hidden="true">RM</span>
+                    <span class="card-co">RoboMaster</span>
+                    <span class="card-when">2026 season</span>
+                  </span>
+                  <span class="card-body">
+                    <span class="card-role">USTL COD Team Captain</span>
+                    <span class="card-detail">3rd Liaoning league · 2nd sentry super tournament</span>
+                  </span>
+                  <span class="card-foot"><span>awards</span><span>team</span></span>
+                </span></span>
+                season.
+              </p>
+
+              <p>
+                Currently building @
+                <span class="cite" role="button" tabindex="0" aria-expanded="false" aria-describedby="cite-cod">COD-RoboStudio<span class="cite-card" id="cite-cod" role="tooltip">
+                  <span class="card-head">
+                    <span class="card-mark" aria-hidden="true">CO</span>
+                    <span class="card-co">COD-RoboStudio</span>
+                    <span class="card-when">ongoing</span>
+                  </span>
+                  <span class="card-body">
+                    <span class="card-role">Sentry navigation &amp; decision</span>
+                    <span class="card-detail">COD_NAV · LiDAR-inertial SLAM, traversability, motion planning on ROS 2</span>
+                  </span>
+                  <span class="card-foot"><span>current</span><span>RoboMaster</span></span>
+                </span></span>
+                — LiDAR-inertial SLAM, traversability, and motion planning on ROS&nbsp;2.
+              </p>
+            </div>
+
+            <nav class="social" aria-label="links">
+              <a href="https://github.com/qza36" rel="noopener" target="_blank">github</a>
+              <span class="sep" aria-hidden="true">/</span>
+              <a href="/blog/">blog</a>
+              <span class="sep" aria-hidden="true">/</span>
+              <a href="/cv.pdf">cv</a>
+              <span class="sep" aria-hidden="true">/</span>
+              <a href="mailto:qza36@outlook.com">email</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+
+      <p class="sr-only">An interactive koi pond. Click or tap open water to drop bait; the koi will swim over to eat. Hover or focus an underlined role to see more details.</p>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="projects-inner">
+        <h2 id="projects-title">Selected projects</h2>
+        <article class="project">
+          <figure>
+            <img src="/images/projects/codnav.webp" alt="RViz 2 shows base_link moving toward a fixed goal as the terrain point cloud updates and the planned path shortens"
+                 width="720" height="405" loading="lazy" data-animation="/images/projects/codnav.gif" />
+            <figcaption>
+              <span>RViz 2 · Simulated LiDAR · 2× speed</span>
+              <button type="button" hidden data-playback aria-label="Play CODNav demo">play</button>
+            </figcaption>
+          </figure>
+          <div>
+            <p class="project-type">Open-source project</p>
+            <h3><a href="https://github.com/qza36/COD_NAV">CODNav</a></h3>
+            <p class="project-description">A ROS 2 navigation stack for USTL’s COD team, built on Nav2. It combines LiDAR-inertial odometry, point-cloud localization, and local path planning.</p>
+            <p class="project-credit">The red arrow tracks <code>base_link</code> as it moves toward the fixed yellow goal. Patchwork++ marks ground points in teal and non-ground points in orange.</p>
+          </div>
+        </article>
+        <article class="project">
+          <figure>
+            <img src="/images/projects/freedom-ros2.webp" alt="RViz 2 showing FreeDOM’s static point cloud in green and moving objects in orange"
+                 width="640" height="360" loading="lazy" data-animation="/images/projects/freedom-ros2.gif" />
+            <figcaption>
+              <span>RViz 2 · KITTI drive 0001 at 2.5×</span>
+              <button type="button" hidden data-playback aria-label="Play FreeDOM-ROS2 demo">play</button>
+            </figcaption>
+          </figure>
+          <div>
+            <p class="project-type">ROS 2 port</p>
+            <h3><a href="https://github.com/qza36/FreeDOM-ROS2/tree/jazzy">FreeDOM-ROS2</a></h3>
+            <p class="project-description">A ROS 2 Jazzy port of FreeDOM, which filters moving objects from LiDAR scans as it builds a static map.</p>
+            <p class="project-credit">Original project: <a href="https://github.com/LC-Robotics/FreeDOM">LC-Robotics/FreeDOM</a> · <a href="https://doi.org/10.1109/LRA.2025.3560881">IEEE RA-L paper</a></p>
+            <p class="project-credit"><a href="https://www.cvlibs.net/datasets/kitti/">KITTI</a> by Geiger, Lenz, Stiller &amp; Urtasun · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a></p>
+          </div>
+        </article>
+        <article class="project">
+          <figure>
+            <img src="/images/projects/cod-loopback-sim.webp" alt="RViz 2 showing simulated laser scans and the robot’s changing position on the depot map"
+                 width="720" height="405" loading="lazy" data-animation="/images/projects/cod-loopback-sim.gif" />
+            <figcaption>
+              <span>RViz 2 · Depot simulation</span>
+              <button type="button" hidden data-playback aria-label="Play COD Loopback Sim demo">play</button>
+            </figcaption>
+          </figure>
+          <div>
+            <p class="project-type">Simulation tool</p>
+            <h3><a href="https://github.com/qza36/COD_loopback_sim">COD Loopback Sim</a></h3>
+            <p class="project-description">A lightweight loopback simulator for ROS 2 Humble. It runs Nav2 planning and controller tests without a Gazebo physics simulation.</p>
+          </div>
+        </article>
+        <article class="project">
+          <figure>
+            <img src="/images/projects/kiss-icp.webp" alt="KISS-ICP’s visualizer aligning successive Velodyne scans with the local map"
+                 width="640" height="360" loading="lazy" data-animation="/images/projects/kiss-icp.gif" />
+            <figcaption>
+              <span>KISS-ICP viewer · KITTI drive 0001</span>
+              <button type="button" hidden data-playback aria-label="Play KISS-ICP demo">play</button>
+            </figcaption>
+          </figure>
+          <div>
+            <p class="project-type">Open-source contribution</p>
+            <h3><a href="https://github.com/PRBonn/kiss-icp">KISS-ICP</a></h3>
+            <p class="project-description">An open-source LiDAR odometry pipeline that estimates motion by registering consecutive 3D scans.</p>
+            <p class="project-credit"><a href="https://www.cvlibs.net/datasets/kitti/">KITTI</a> by Geiger, Lenz, Stiller &amp; Urtasun · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a></p>
+          </div>
+        </article>
+        <article class="project">
+          <figure>
+            <img src="/images/projects/micro-ros.webp" alt="Two terminals showing a Linux client sending integers and a ROS 2 subscriber receiving them"
+                 width="736" height="414" loading="lazy" data-animation="/images/projects/micro-ros.gif" />
+            <figcaption>
+              <span>Terminal · Linux UDP loopback</span>
+              <button type="button" hidden data-playback aria-label="Play micro-ROS demo">play</button>
+            </figcaption>
+          </figure>
+          <div>
+            <p class="project-type">Technical guide</p>
+            <h3><a href="/2026/01/14/%E4%BD%BF%E7%94%A8CLion%E8%BF%9B%E8%A1%8C%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91%E5%B9%B6%E9%85%8D%E7%BD%AEmicro-ROS%20%E6%8E%A5%E5%85%A5ROS2%E7%94%9F%E6%80%81/">micro-ROS on embedded targets</a></h3>
+            <p class="project-description">A guide to configuring CLion for embedded development and connecting a microcontroller to ROS 2 through a micro-ROS Agent.</p>
+          </div>
+        </article>
+        <section class="internship-projects" aria-labelledby="internship-projects-title">
+          <h2 id="internship-projects-title">Internship projects</h2>
+          <article class="project">
+            <figure>
+              <img src="/images/projects/internship-exploration.webp" alt="RViz builds a terrain graph among trees. After a goal is placed, the simulated quadruped follows a smoothed A* route."
+                   width="720" height="405" loading="lazy" data-animation="/images/projects/internship-exploration.gif" />
+              <figcaption>
+                <span>RViz 2 · Forest simulation · 2× speed</span>
+                <button type="button" hidden data-playback aria-label="Play quadruped exploration demo">play</button>
+              </figcaption>
+            </figure>
+            <div>
+              <h3>Quadruped Autonomous Exploration</h3>
+              <p class="project-description">At Glodon, I integrated terrain-aware planning and path tracking into a ROS 2 navigation stack for quadrupeds. The planner builds a graph from the point cloud, finds a route with A* and smooths it for the robot to follow.</p>
+              <p class="project-credit">The orange line shows the original A* path. The red arrow follows the optimized green trajectory toward the yellow goal.</p>
+              <p class="project-credit">CMU forest simulation · ODRI Solo12 model</p>
+            </div>
+          </article>
+          <article class="project">
+            <figure>
+              <img src="/images/projects/internship-traversability.webp" alt="RViz shows Gaussian ellipsoids fitted to a street scan, then a traversability grid and clearance checks around parked cars."
+                   width="720" height="405" loading="lazy" data-animation="/images/projects/internship-traversability.gif" />
+              <figcaption>
+                <span>RViz 2 · KITTI drive 0001 · 2× speed</span>
+                <button type="button" hidden data-playback aria-label="Play LiDAR traversability demo">play</button>
+              </figcaption>
+            </figure>
+            <div>
+              <h3>LiDAR Traversability Mapping</h3>
+              <p class="project-description">This ROS 2 prototype fits a Gaussian distribution to the LiDAR points in each voxel. It identifies traversable ground and checks obstacle clearance at the robot’s height.</p>
+              <p class="project-credit">Blue ellipsoids mark planes, red marks edges and green marks scattered points. On the grid, green means traversable and red means blocked.</p>
+              <p class="project-credit">KITTI by Geiger, Lenz, Stiller &amp; Urtasun · CC BY-NC-SA 3.0</p>
+            </div>
+          </article>
+          <article class="project">
+            <figure>
+              <img src="/images/projects/internship-tomography.webp" alt="Lichtblick receiving two floors and the candidate transition between them from a live test run"
+                   width="720" height="405" loading="lazy" data-animation="/images/projects/internship-tomography.gif" />
+              <figcaption>
+                <span>Lichtblick · Live synthetic point cloud</span>
+                <button type="button" hidden data-playback aria-label="Play point-cloud tomography demo">play</button>
+              </figcaption>
+            </figure>
+            <div>
+              <h3>Point-Cloud Tomography</h3>
+              <p class="project-description">A CPU-only pipeline that turns 3D point clouds into layered elevation and traversability maps for navigation in multilevel environments.</p>
+            </div>
+          </article>
+        </section>
+      </div>
+    </section>
+  </main>
 
   <script>
 (function () {
@@ -888,6 +1129,42 @@
 
   window.addEventListener("resize", function () {
     if (openCite) { window.clearTimeout(closeTimer); closeCard(false); }
+  });
+  window.addEventListener("scroll", function () { if (openCite) closeCard(false); }, { passive: true });
+
+  /* ——— project demos ——— */
+  document.querySelectorAll(".project img[data-animation]").forEach(function (image) {
+    var figure = image.closest("figure");
+    var button = figure.querySelector("[data-playback]");
+    var name = image.closest(".project").querySelector("h3").textContent;
+    var poster = image.getAttribute("src");
+    var animation = image.dataset.animation;
+    var visible = !("IntersectionObserver" in window);
+    var preference;
+
+    function updatePlayback() {
+      var playing = preference ?? !reduceMQ.matches;
+      var source = visible && playing ? animation : poster;
+      if (image.getAttribute("src") !== source) image.src = source;
+      button.textContent = playing ? "pause" : "play";
+      button.setAttribute("aria-label", (playing ? "Pause " : "Play ") + name + " demo");
+    }
+
+    button.hidden = false;
+    button.addEventListener("click", function () {
+      preference = !(preference ?? !reduceMQ.matches);
+      updatePlayback();
+    });
+    if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", updatePlayback);
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        // A jump to #projects can queue both the initial and final visibility.
+        visible = entries[entries.length - 1].isIntersecting;
+        updatePlayback();
+      });
+      observer.observe(figure);
+    }
+    updatePlayback();
   });
 
   /* ————————————————————————————————
@@ -1434,8 +1711,6 @@
     this.rows = Math.ceil(h / this.ch);
     this.canvas.width = Math.round(w * dpr);
     this.canvas.height = Math.round(h * dpr);
-    this.canvas.style.width = w + "px";
-    this.canvas.style.height = h + "px";
 
     var n = this.cols * this.rows;
     this.energy = new Float32Array(n);
@@ -2031,11 +2306,13 @@
   ———————————————————————————————— */
   function PondApp(canvas) {
     this.canvas = canvas;
+    this.home = canvas.closest(".pond-home");
     this.renderer = new PondRenderer(canvas);
     this.world = new PondWorld();
     this.W = 0;
     this.H = 0;
     this.running = false;
+    this.visible = true;
     this.reduced = reduceMQ.matches;
     this.raf = 0;
     this.last = 0;
@@ -2062,9 +2339,9 @@
   PondApp.prototype.bind = function () {
     window.addEventListener("resize", this.onResize);
     window.addEventListener("orientationchange", this.onResize);
-    window.addEventListener("pointermove", this.onPointerMove, { passive: true });
-    window.addEventListener("click", this.onClick);
-    document.documentElement.addEventListener("pointerleave", this.onPointerLeave);
+    this.home.addEventListener("pointermove", this.onPointerMove, { passive: true });
+    this.home.addEventListener("click", this.onClick);
+    this.home.addEventListener("pointerleave", this.onPointerLeave);
     window.addEventListener("blur", this.onPointerLeave);
     document.addEventListener("visibilitychange", this.onVisibility);
     if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", this.onMotionChange);
@@ -2077,15 +2354,22 @@
     }
     if (window.ResizeObserver) {
       var self = this;
-      this.ro = new ResizeObserver(function () { self.measureContent(); });
-      var prose = document.querySelector(".prose");
-      if (prose) this.ro.observe(prose);
+      this.ro = new ResizeObserver(function () { self.resize(); });
+      this.ro.observe(this.home);
+    }
+    if ("IntersectionObserver" in window) {
+      var viewObserver = new IntersectionObserver(function (entries) {
+        this.visible = entries[entries.length - 1].intersectionRatio >= 0.01;
+        if (!this.visible) this.handlePointerLeave();
+        this.handleVisibility();
+      }.bind(this), { threshold: 0.01 });
+      viewObserver.observe(this.home);
     }
   };
 
   PondApp.prototype.resize = function () {
-    var w = Math.max(1, window.innerWidth);
-    var h = Math.max(1, window.innerHeight);
+    var w = Math.max(1, this.canvas.clientWidth);
+    var h = Math.max(1, this.canvas.clientHeight);
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     this.W = w;
     this.H = h;
@@ -2099,12 +2383,16 @@
   };
 
   PondApp.prototype.measureContent = function () {
-    var els = document.querySelectorAll("[data-koi-avoid]");
+    var origin = this.canvas.getBoundingClientRect();
+    var els = this.home.querySelectorAll("[data-koi-avoid]");
     var boxes = [];
     for (var i = 0; i < els.length; i++) {
       var r = els[i].getBoundingClientRect();
       if (r.width < 2 || r.height < 2) continue;
-      boxes.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom });
+      boxes.push({
+        left: r.left - origin.left, top: r.top - origin.top,
+        right: r.right - origin.left, bottom: r.bottom - origin.top
+      });
     }
     boxes.sort(function (a, b) { return a.top - b.top; });
     var merged = [];
@@ -2136,15 +2424,18 @@
 
   PondApp.prototype.handlePointerMove = function (e) {
     var p = this.world.pointer;
+    var origin = this.canvas.getBoundingClientRect();
+    var x = e.clientX - origin.left;
+    var y = e.clientY - origin.top;
     var now = e.timeStamp || performance.now();
     var dt = Math.max(1, now - this.lastPointerTime) / 1000;
-    var dx = e.clientX - p.x;
-    var dy = e.clientY - p.y;
+    var dx = x - p.x;
+    var dy = y - p.y;
     var inst = Math.min(Math.hypot(dx, dy) / dt, 5000);
     p.speed += (inst - p.speed) * 0.5;
     this.lastPointerTime = now;
-    p.x = e.clientX;
-    p.y = e.clientY;
+    p.x = x;
+    p.y = y;
     p.active = e.pointerType !== "touch";
   };
 
@@ -2158,8 +2449,11 @@
     if (target && target.closest &&
         target.closest("a, button, input, textarea, select, label, [role='button'], [data-koi-ignore]")) return;
     if (window.getSelection && String(window.getSelection())) return;
-    if (this.inAvoid(e.clientX, e.clientY, 6)) return;
-    this.world.feed(e.clientX, e.clientY);
+    var origin = this.canvas.getBoundingClientRect();
+    var x = e.clientX - origin.left;
+    var y = e.clientY - origin.top;
+    if (this.inAvoid(x, y, 6)) return;
+    this.world.feed(x, y);
     if (this.reduced) {
       for (var i = 0; i < this.world.pellets.length; i++) {
         this.world.pellets[i].landed = true;
@@ -2195,7 +2489,7 @@
   };
 
   PondApp.prototype.start = function () {
-    if (this.running || this.reduced) return;
+    if (this.running || this.reduced || !this.visible || document.hidden) return;
     this.running = true;
     this.last = performance.now();
     this.acc = 0;
@@ -2219,8 +2513,8 @@
   };
 
   PondApp.prototype.handleVisibility = function () {
-    if (document.hidden) this.stop();
-    else if (!this.reduced) this.start();
+    if (document.hidden || !this.visible) this.stop();
+    else this.start();
   };
 
   PondApp.prototype.tick = function (now) {
